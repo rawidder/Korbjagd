@@ -86,7 +86,7 @@ input{width:100%;font:700 18px Nunito,sans-serif;height:44px;border:3px solid va
 @media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="ov" id="menu"><div class="card">
-  <div class="post"><h1>Korbjagd</h1><p>3 gegen 3 auf einen Korb</p><button class="go" id="play">Spielen</button><button id="howb">So geht’s</button><p><span id="st"></span><br>Version 1.5</p></div>
+  <div class="post"><h1>Korbjagd</h1><p>3 gegen 3 auf einen Korb</p><button class="go" id="play">Spielen</button><button id="howb">So geht’s</button><p><span id="st"></span><br>Version 1.6</p></div>
   <div><label for="tn">Dein Team</label><input id="tn" maxlength="12" autocomplete="off">
     <div>Trikot</div><div class="row" id="o-col"></div>
     <div>Gegner</div><div class="row" id="o-lvl"></div>
@@ -232,7 +232,7 @@ function steal(){const o=ball.o;if(!o||!o.team||G.phase!=='live'||G.stealCd>0)re
 function trySteal(){const q=G.ctl,o=ball.o;if(!o||!o.team||G.stealCd>0||o.act&&o.act.k==='lay')return;if(dist(q,o)<1.15){G.chase=0;G.stealCd=.9;q.arm=.35;if(Math.random()<L().mySteal){ball.o=null;S.stars++;G.stars++;save();sfx.trick();possession(0,'Geklaut!')}else sfx.no()}}
 function block(){const q=G.ctl;if(q&&!q.act&&G.phase==='live'){if(ball.o&&ball.o.team)G.ctl=nearest(ball.o,0);G.ctl.act={k:'block',t:0,dur:.6}}}
 function got(p){ball.st='held';ball.o=p;p.safe=Math.max(p.safe,.5);G.hold=0;G.dec=R(.5,1);G.tgt=null;if(p.team!==G.poss)possession(p.team,p.team?'Ball weg!':'Dein Ball!');else if(!p.team)G.ctl=p;else G.ctl=nearest(p,0);ui()}
-function score(){const t=ball.by.team,n=ball.pts;G.sc[t]+=n;G.phase='made';G.pt=1.9;G.win=t;sfx.swish();if(!t){G.cheer=2;sfx.cheer();confetti();const w=KIT[S.col]&&KIT[S.col].cry;if(w)sfx[S.col]();shout(ball.dunk?'Stopfer!':n===3?'Drei Punkte!':w||['Korb!','Klasse!','Treffer!'][Math.random()*3|0],1300)}else shout('Computer trifft',1100);ui()}
+function score(){const t=ball.by.team,n=ball.pts;G.sc[t]+=n;G.phase='made';G.pt=1.9;G.win=t;sfx.swish();if(!t){G.cheer=2;sfx.cheer();confetti();const w=KIT[S.col]&&KIT[S.col].cry;if(w)sfx[S.col]();shout(ball.dunk?'Slam Dunk!':n===3?'Drei Punkte!':w||['Korb!','Klasse!','Treffer!'][Math.random()*3|0],1300)}else shout('Computer trifft',1100);ui()}
 
 /* ---------- Ablauf ---------- */
 function go(p,x,y,sp,dt){if(p.stun>0||p.act&&p.act.k!=='legs'&&p.act.k!=='block'){p.vx*=.8;p.vy*=.8;return}const dx=x-p.x,dy=y-p.y,d=hy(dx,dy),s=Math.min(sp,d*6),a=Math.min(1,dt*10);p.vx+=((d?dx/d*s:0)-p.vx)*a;p.vy+=((d?dy/d*s:0)-p.vy)*a;p.x+=p.vx*dt;p.y+=p.vy*dt}
