@@ -42,15 +42,15 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 #clock{background:var(--ink);color:var(--sun);border-radius:16px;padding:8px 12px;font-size:22px;line-height:30px;font-variant-numeric:tabular-nums}
 .act{position:fixed;bottom:14px;width:98px;height:98px;border-radius:50%;padding:0;font-size:18px;line-height:1;touch-action:none;box-shadow:0 6px 0 var(--ink)}
 .act:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-#a1{left:14px;background:var(--paper)}#a2{right:14px;background:var(--sun)}
+#a1{right:14px;bottom:134px;background:var(--paper)}#a2{right:14px;background:var(--sun)}
 #a1.off{opacity:.5}
 #en{display:flex;gap:4px;justify-content:center;margin-top:7px}
 #en i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}#en i.on{background:var(--coral)}
 #tip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:min(calc(100vw - 250px),420px);background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;text-align:center;font-size:17px;line-height:1.25;pointer-events:none}
 #shout{position:fixed;left:0;right:0;top:36%;text-align:center;font:400 clamp(40px,9vmin,76px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s}
 #shout.on{opacity:1;transform:none}
-@media(min-width:700px) and (min-height:600px){.act{width:128px;height:128px;font-size:24px;bottom:24px}#a1{left:24px}#a2{right:24px}#en i{width:18px;height:18px}#tip{font-size:22px;bottom:36px;max-width:min(calc(100vw - 340px),520px)}#score span{font-size:19px;max-width:150px}#score .num{font-size:28px}#clock{font-size:28px}#hud button{width:56px;height:56px}}
-@media(max-width:500px){.act{bottom:18px}#tip{bottom:132px;max-width:calc(100vw - 32px)}}
+@media(min-width:700px) and (min-height:600px){.act{width:128px;height:128px;font-size:24px;bottom:24px}#a1{right:24px;bottom:180px}#a2{right:24px}#en i{width:18px;height:18px}#tip{font-size:22px;bottom:36px;max-width:min(calc(100vw - 340px),520px)}#score span{font-size:19px;max-width:150px}#score .num{font-size:28px}#clock{font-size:28px}#hud button{width:56px;height:56px}}
+@media(max-width:500px){.act{bottom:18px}#a1{right:126px;bottom:18px}#tip{bottom:132px;max-width:calc(100vw - 32px)}}
 </style>
 <canvas id="c" aria-label="Spielfeld"></canvas>
 <div id="hud" hidden>
@@ -86,7 +86,7 @@ input{width:100%;font:700 18px Nunito,sans-serif;height:44px;border:3px solid va
 @media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="ov" id="menu"><div class="card">
-  <div class="post"><h1>Korbjagd</h1><p>3 gegen 3 auf einen Korb</p><button class="go" id="play">Spielen</button><button id="howb">So geht’s</button><p><span id="st"></span><br>Version 1.4</p></div>
+  <div class="post"><h1>Korbjagd</h1><p>3 gegen 3 auf einen Korb</p><button class="go" id="play">Spielen</button><button id="howb">So geht’s</button><p><span id="st"></span><br>Version 1.5</p></div>
   <div><label for="tn">Dein Team</label><input id="tn" maxlength="12" autocomplete="off">
     <div>Trikot</div><div class="row" id="o-col"></div>
     <div>Gegner</div><div class="row" id="o-lvl"></div>
@@ -359,7 +359,7 @@ const hit=(x,y)=>{const h=P(HX,HY,HZ+.3);let m=null,b=1e9;for(const p of pl){con
 cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(!G.on||G.pause)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}
   const h=hit(e.clientX,e.clientY),o={x:e.clientX,y:e.clientY,t:performance.now(),h,mv:false,pts:[[e.clientX,e.clientY,performance.now()]],ang:0};ptr.set(e.pointerId,o);if(main===null)main=e.pointerId;
   if(!h&&main===e.pointerId)G.tgt=U(e.clientX,e.clientY)});
-cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const x=e.clientX,y=e.clientY,n=performance.now();if(!o.mv&&hy(x-o.x,y-o.y)>14)o.mv=true;if(!o.mv)return;
+cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const x=e.clientX,y=e.clientY,n=performance.now();o.cx=x;o.cy=y;if(!o.mv&&hy(x-o.x,y-o.y)>14)o.mv=true;if(!o.mv)return;
   const l=o.pts[o.pts.length-1];if(hy(x-l[0],y-l[1])>7){const a=Math.atan2(y-l[1],x-l[0]);if(o.a!==undefined){let d=a-o.a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;o.turn=(o.turn||[]).filter(q=>n-q[1]<1100);o.turn.push([d,n]);if(Math.abs(o.turn.reduce((s,q)=>s+q[0],0))>5.1){o.turn=[];spin()}}o.a=a;o.pts.push([x,y,n]);if(o.pts.length>40)o.pts.shift()}
   if(main===e.pointerId)G.tgt=U(x,y)});
 function up(e){const o=ptr.get(e.pointerId);if(!o)return;ptr.delete(e.pointerId);const first=main===e.pointerId;if(first)main=null;if(!G.on||e.type==='pointercancel'){G.tgt=null;return}const n=performance.now();
@@ -402,6 +402,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('resize',size);
 let last=0;function loop(n){requestAnimationFrame(loop);let dt=Math.min(.04,(n-last)/1000||0);last=n;
   if(!G.pause){if(G.slow>0){G.slow-=dt;dt*=.35}
+    // ein liegender Finger führt den Spieler weiter, auch nach Pass, Wurf oder Ballwechsel
+    const fi=ptr.get(main);if(fi&&!G.tgt&&G.phase==='live'&&(fi.mv||!fi.h))G.tgt=U(fi.cx??fi.x,fi.cy??fi.y);
     tick(dt);
     // wer den Finger schon bewegt hat, kann laufen
     if(S.coach===0&&ok()&&hy(ball.o.vx,ball.o.vy)>3){G.mv=(G.mv||0)+dt;if(G.mv>.5)coach(0)}hud()}
